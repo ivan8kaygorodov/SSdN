@@ -23,6 +23,9 @@ lake exe cache get      # download prebuilt Mathlib v4.36.0 (a few minutes)
 lake build              # build all 99 modules
 ```
 
+The project depends on [S2Lean](https://github.com/ivan8kaygorodov/S2Lean) (the formalization of
+[ks26], pinned to a commit in `lakefile.toml`); `lake` downloads and builds it automatically.
+
 Versions: Lean `v4.36.0` (`lean-toolchain`), Mathlib `v4.36.0` (`lakefile.toml`, `lake-manifest.json`).
 On Windows a parallel build may stop with `failed to read file '….olean'`. This is a file-system or
 memory hiccup, not a code error: run `lake build` again and it continues where it stopped.
@@ -126,7 +129,7 @@ Several results that the paper cites are proved in Lean instead:
 
 ## Statistics
 
-99 modules, about 24 000 lines, 379 declarations in the audit.
+99 modules, about 26 000 lines, 379 declarations in the audit.
 
 ## License
 

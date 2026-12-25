@@ -8,7 +8,7 @@
    "rev": "089a6f133de5540254fa6b419a54c90c77a2c059",
    "name": "S2Lean",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "main",
+   "inputRev": "089a6f133de5540254fa6b419a54c90c77a2c059",
    "inherited": false,
    "configFile": "lakefile.toml"},
   {"url": "https://github.com/leanprover-community/mathlib4",

@@ -20,4 +20,4 @@ name = "DNov"
 [[require]]
 name = "S2Lean"
 git = "https://github.com/ivan8kaygorodov/S2Lean"
-rev = "main"
+rev = "089a6f133de5540254fa6b419a54c90c77a2c059"
