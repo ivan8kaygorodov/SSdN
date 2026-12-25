@@ -15,7 +15,7 @@ hypotheses. Status: ✅ done · 🟡 partial · ⬜ planned.
 | `prop:S2` (A)–(E) | `prop_S2_A`, `prop_S2_A_table`, `prop_S2_A_d`, `prop_S2_B_der`, `prop_S2_B_aut`, `prop_S2_C`, `prop_S2_D`, `prop_S2_E` | S2 | ✅ |
 | `rem:copies` (A), (C); `rem:lb` ((A1) ≅ 𝐒₂, anti-Novikov) | `rem_copies_A`, `rem_lb_iso`, `rem_lb_anov` | S2 | ✅ |
 | `rem:copies` (B) (3-dim algebras of [akl25]: `𝐍₁₂ ≅ 𝐒₂ ⊕ K₀`, `𝐍₁₃ ≅ 𝐒₂ ⊕ ℂ`, with `√2`) | `rem_copies_B12`, `rem_copies_B13`, `prodMult` | Copies | ✅ |
-| `rem:lb` uniqueness (cites the classification of [lb22]) | | | ⬜ |
+| `rem:lb` uniqueness (proved without [lb22]) | `rc_of_simple`, `rem_lb_unique` | RemLb | ✅ |
 | §1.3 root decomposition facts (1), (2); roots are linear; projections `π_κ` | `root_decomp`, `rs_linear`, `rs_invariant`, `proj_*`, `piR_comm` | Roots, Decomp, RootLemma | ✅ |
 | §1.3 fact (3) common eigenvector | `exists_common_eigvec` | Rnil | ✅ |
 | `lem:root` | `lem_root` | RootLemma | ✅ |

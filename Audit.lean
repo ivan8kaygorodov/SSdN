@@ -408,4 +408,9 @@ open DNov
 #print axioms cor_pibicom_cochar
 #print axioms cor_pibicom_young
 
+-- rem:lb uniqueness without [lb22]
+#print axioms exists_cd
+#print axioms rc_of_simple
+#print axioms rem_lb_unique
+
 -- Status of §1–§4 (2026-12-25)
