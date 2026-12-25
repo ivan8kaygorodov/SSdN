@@ -7,7 +7,7 @@ This repository is a Lean 4 + Mathlib formalization of the paper
 > I. Kaygorodov,
 > *Simple and semisimple δ-Novikov algebras and superalgebras*.
 
-The paper has 54 labelled statements (§1–§7). All of them are in Lean. Four statements are not
+The paper has 54 labelled statements (§1–§7). All of them are in Lean. Three statements are not
 formalized completely, for the reasons listed below. Results that the paper cites are explicit
 hypotheses of the Lean theorems, never `axiom`s. The project contains no `sorry`, `admit` or
 `axiom`.
@@ -15,8 +15,6 @@ hypotheses of the Lean theorems, never `axiom`s. The project contains no `sorry`
 Not formalized:
 * the **cocharacters** `χ_n` in `prop:ks` (E), `cor:pichain` and `cor:pibicom`, because Mathlib has
   no Specht modules or Young's rule (the codimensions in these statements are formalized);
-* the **superalgebra part of `thm:G`**, which needs Grassmann envelopes and [ks26, Lemma 25]
-  (the algebra part of `thm:G` is formalized);
 * the **uniqueness in `rem:lb`**, which rests on the cited classification [lb22] whose algebras are
   not given in the paper (the existence part is formalized);
 * the passage from a one-variable polynomial to its full linearization in **`cor:pionevar`**
@@ -31,7 +29,7 @@ Requirements: [elan](https://github.com/leanprover/elan), git, about 8 GB of dis
 ```bash
 git clone https://github.com/ivan8kaygorodov/DNovLean.git && cd DNovLean
 lake exe cache get      # download prebuilt Mathlib v4.36.0 (a few minutes)
-lake build              # build all 88 modules
+lake build              # build all 91 modules
 ```
 
 Versions: Lean `v4.36.0` (`lean-toolchain`), Mathlib `v4.36.0` (`lakefile.toml`, `lake-manifest.json`).
@@ -41,12 +39,12 @@ memory hiccup, not a code error: run `lake build` again and it continues where i
 ## Check it yourself
 
 ```bash
-lake env lean Audit.lean > axioms_audit.txt          # 348 × #print axioms
+lake env lean Audit.lean > axioms_audit.txt          # 356 × #print axioms
 grep -rnwE "sorry|admit" DNov DNov.lean                # no output
 grep -rnE "^axiom " DNov DNov.lean                     # no output
 ```
 
-Expected result: 307 declarations depend only on `[propext, Classical.choice, Quot.sound]`, 38 on
+Expected result: 315 declarations depend only on `[propext, Classical.choice, Quot.sound]`, 38 on
 `[propext, Quot.sound]`, and 3 on no axioms. No other axioms occur (in particular no `sorryAx` and
 no `Lean.ofReduceBool`). The reference output is `axioms_audit.txt`. The GitHub Actions workflow
 in `.github/workflows/ci.yml` repeats the build and the audit on every push.
@@ -61,10 +59,10 @@ lemma per parity pattern). They are not needed to build the project.
 DNovLean/
 ├── lakefile.toml, lean-toolchain, lake-manifest.json
 ├── DNov.lean             root module, imports every module
-├── Audit.lean            axiom audit (348 × #print axioms), ordered by sections of the paper
+├── Audit.lean            axiom audit (356 × #print axioms), ordered by sections of the paper
 ├── axioms_audit.txt      reference output of the audit
 ├── ROADMAP.md            statement-by-statement correspondence with the paper
-├── DNov/                 88 modules
+├── DNov/                 91 modules
 └── scripts/              certificate-producing computations (optional)
 ```
 
@@ -88,22 +86,28 @@ All declarations live in the namespace `DNov`; `ROADMAP.md` lists every statemen
 | §4 | `lem:psi`, `prop:bicom`, `thm:C`, `lem:ss`, `lem:W`, `prop:ss0`, `thm:D`, `rem:solv`, `rem:left`, `cor:min` | `Bicom`, `MinBicom`, `Semisimple`, `SemisimpleC`, `WAlg`, `WIso`, `SS0`, `ThmD`, `ThmDOne`, `Solv`, `SolvOne`, `Examples` |
 | §5 | `lem:id1`–`lem:id3` (and super versions), `lem:centroid`, `lem:supercomm`, `thm:E`, `rem:nov` | `Identities`, `Identities2`, `SIdentities_*`, `SuperComm`, `ThmE0`, `ThmE1`, `ThmE2`, `ThmEm1a`, `ThmEm1b`, `ThmE`, `RemNov` |
 | §6 | bimodules, `prop:UN` (the envelope `U(𝐍(𝓕,d)) ≅ K ⊕ M₂(𝓕)`), `prop:bimodN`, `prop:bimodW`, `prop:sbimod`, `thm:F` | `Bimod`, `BimodN1`–`BimodN4`, `Env`, `EnvN`–`EnvN3`, `OneDim`, `BimodW`–`BimodW4`, `SBimod`, `ThmF`, `ThmFS2` |
-| §7 | `prop:ks` (B), `lem:pigenF`, `prop:piNF` (A)–(C), `cor:pichain`, `cor:pionevar`, `prop:piW`, `cor:pibicom`, `thm:G` | `PI`–`PI4`, `PIW`, `ThmG`, `PIks`, `PIcod`–`PIcod8`, `PIchain`, `PIbicom`, `Tideal`, `Tcons`, `Tthm`, `PnFin`, `PIone` |
+| §7 | `prop:ks` (B), `lem:pigenF`, `prop:piNF` (A)–(C), `cor:pichain`, `cor:pionevar`, `prop:piW`, `cor:pibicom`, `thm:G` | `PI`–`PI4`, `PIW`, `ThmG`, `PIks`, `PIcod`–`PIcod8`, `PIchain`, `PIbicom`, `Tideal`, `Tcons`, `Tthm`, `PnFin`, `PIone`, `Bridge`, `BridgeApps`, `BridgeSuper` |
 
 Main theorems: `thm_A`, `thm_B_class`, `thm_B_quot`, `thm_C`, `thm_D_A`, `thm_E`, `thm_E_converse`,
 `prop_UN`, `prop_bimodN_sum`, `prop_bimodN_irred`, `prop_bimodW_A`, `prop_bimodW_B`, `thm_F_C`,
 `lem_pigenF`, `prop_piNF_A_nu`, `prop_piNF_B`, `prop_piNF_C_codim`, `prop_piNF_C_cons`,
-`cor_pichain_codim`, `cor_pichain_comm`, `cor_pionevar`, `prop_piW_A`, `cor_pibicom_codim`, `thm_G`.
+`cor_pichain_codim`, `cor_pichain_comm`, `cor_pionevar`, `prop_piW_A`, `cor_pibicom_codim`, `thm_G`, `thm_G_C`, `thm_G_super_A`, `thm_G_super_B`.
 
 ## Cited results (hypotheses, not axioms)
 
 | Hypothesis | Cited result | Used in |
 |---|---|---|
 | `LPX K` | [lpx19]: a simple finite-dimensional Novikov superalgebra has zero odd part | the case `δ = 1` of §3–§4 (`lem_snov`, `thm_B_class_one`, `thm_D_A_one`, `cor_min_one`, …) |
-| `ks6`, `ksT` | [ks26, Theorem 6]: the identities of `𝐒₂` are the consequences of (eq:anov) and (eq:rc) | `prop_piNF_B_variety`, `thm_G`, `prop_piNF_C_cons`, `ks_C_cons` |
 | `DIT K` | [dit11]: the multilinear part of the free bicommutative algebra has dimension `2^n − 2`, used as "monomials with the same `I(w)` coincide" | `prop_piW_variety`, `thm_G` |
 
 Several results that the paper cites are proved in Lean instead:
+* [ks26, Theorem 6] (the identities of `𝐒₂` are the consequences of (eq:anov) and (eq:rc)) is
+  imported from the companion project [S2Lean](https://github.com/ivan8kaygorodov/S2Lean)
+  (`S2Paper.identB`) through the bridge `DNov/Bridge.lean` (`ksT_proved`, `ks6_proved`). Over `ℂ`
+  this makes `prop_piNF_B_variety_C`, `prop_piNF_C_cons_C`, `ks_C_cons_C` unconditional; the
+  general-field versions keep the hypotheses `ks6`/`ksT`;
+* the superalgebra part of `thm:G` (`thm_G_super_A`, `thm_G_super_B` in `DNov/BridgeSuper.lean`)
+  uses Grassmann envelopes and Lemma `lem:twist` from S2Lean;
 * `prop:ks` (B) (a monomial with prescribed `h(w)`, `σ(w)`) and the combinatorial core of
   [ks26, Theorem 9] (the image of `f ↦ (C_T(f))_T` is `{φ : φ([n]) = 0, ∑(−1)^{|T|}φ(T) = 0}`);
 * the criterion "`[x,y]^s = 0` in `𝔑_ν` iff `s ≥ 2ν`", proved by a direct computation instead of
@@ -116,7 +120,7 @@ Several results that the paper cites are proved in Lean instead:
 
 ## Statistics
 
-88 modules, about 24 000 lines, 348 declarations in the audit.
+91 modules, about 24 000 lines, 356 declarations in the audit.
 
 ## License
 

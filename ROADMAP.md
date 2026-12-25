@@ -134,3 +134,12 @@ hypotheses. Status: ✅ done · 🟡 partial · ⬜ planned.
 
 ## Status of §1–§4 (2026-12-25)
 All statements of §1–§4 are formalized (no `sorry`, standard axioms only), except the uniqueness claim of `rem:lb`, which rests on the cited classification [lb22] whose algebras (A2)–(A5) are not given in the paper. Cited results used as explicit hypotheses: [lpx19] (`LPX`, for δ = 1).
+
+## Bridge to S2Lean (2026-12-25)
+
+* [ks26, Theorem 6] — `ksT_proved`, `ks6_proved` (`DNov/Bridge.lean`, from `S2Paper.identB`).
+* Over `ℂ`, without the hypothesis: `prop_piNF_B_variety_C`, `prop_piNF_C_cons_C`, `ks_C_cons_C`,
+  `thm_G_C` (only `DIT` remains) — `DNov/BridgeApps.lean`.
+* `thm:G`, superalgebra part: `thm_G_super_A` (`𝐍(𝓕,d) ⊗ G` generates the anti-Novikov
+  superalgebras), `thm_G_super_B` (`𝐖_r(𝐕) ⊗ G` generates the bicommutative superalgebras, with
+  `DIT`) — `DNov/BridgeSuper.lean`.

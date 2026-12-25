@@ -372,4 +372,14 @@ open DNov
 #print axioms wS_cons
 #print axioms ks_C_cons
 
+-- [ks26, Theorem 6] from S2Lean and the superalgebra part of thm:G
+#print axioms ksT_proved
+#print axioms ks6_proved
+#print axioms prop_piNF_B_variety_C
+#print axioms prop_piNF_C_cons_C
+#print axioms ks_C_cons_C
+#print axioms thm_G_C
+#print axioms thm_G_super_A
+#print axioms thm_G_super_B
+
 -- Status of §1–§4 (2026-12-25)

@@ -16,3 +16,8 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "DNov"
+
+[[require]]
+name = "S2Lean"
+git = "https://github.com/ivan8kaygorodov/S2Lean"
+rev = "main"
