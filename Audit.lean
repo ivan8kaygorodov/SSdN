@@ -394,4 +394,9 @@ open DNov
 #print axioms thm_G_full
 #print axioms thm_G_super_B'
 
+-- prop:ks (E), cocharacter (S2Lean)
+#print axioms map_cons_eq_TAN
+#print axioms prop_ks_E_cochar
+#print axioms prop_ks_E_young
+
 -- Status of §1–§4 (2026-12-25)

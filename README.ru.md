@@ -10,8 +10,9 @@
 аксиомами. В проекте нет `sorry`, `admit` и `axiom`.
 
 Не формализовано:
-* **кохарактеры** `χ_n` в `prop:ks` (E), `cor:pichain` и `cor:pibicom`: в Mathlib нет модулей
-  Шпехта и правила Юнга (коразмерности в этих утверждениях формализованы);
+* **кохарактеры** `χ_n` в `cor:pichain` и `cor:pibicom`: в Mathlib нет модулей Шпехта и правила
+  Юнга (коразмерности формализованы; кохарактер в `prop:ks` (E) импортирован из S2Lean,
+  `prop_ks_E_cochar`, `prop_ks_E_young`);
 * **единственность в `rem:lb`**: она опирается на классификацию [lb22], алгебры которой в статье не
   выписаны (существование формализовано);
 
@@ -24,7 +25,7 @@ English version: [README.md](README.md).
 ```bash
 git clone https://github.com/ivan8kaygorodov/DNovLean.git && cd DNovLean
 lake exe cache get      # скачать готовые .olean Mathlib v4.36.0
-lake build              # собрать все 94 модуля
+lake build              # собрать все 95 модулей
 ```
 
 Версии: Lean `v4.36.0`, Mathlib `v4.36.0`. Если на Windows параллельная сборка падает с
@@ -33,12 +34,12 @@ lake build              # собрать все 94 модуля
 ## Аудит аксиом
 
 ```bash
-lake env lean Audit.lean > axioms_audit.txt          # 366 × #print axioms
+lake env lean Audit.lean > axioms_audit.txt          # 369 × #print axioms
 grep -rnwE "sorry|admit" DNov DNov.lean                # пусто
 grep -rnE "^axiom " DNov DNov.lean                     # пусто
 ```
 
-Ожидаемый результат: 324 объявлений зависят только от `[propext, Classical.choice, Quot.sound]`,
+Ожидаемый результат: 327 объявлений зависят только от `[propext, Classical.choice, Quot.sound]`,
 39 — от `[propext, Quot.sound]`, 3 — ни от каких аксиом. Других аксиом (в частности `sorryAx` и
 `Lean.ofReduceBool`) нет. Эталонный вывод — `axioms_audit.txt`; GitHub Actions повторяет сборку и
 аудит при каждом push.
@@ -59,12 +60,13 @@ grep -rnE "^axiom " DNov DNov.lean                     # пусто
 | §4 | `lem:psi`, `prop:bicom`, `thm:C`, `lem:ss`, `lem:W`, `prop:ss0`, `thm:D`, `rem:solv`, `rem:left`, `cor:min` | `Bicom`, `MinBicom`, `Semisimple`, `SemisimpleC`, `WAlg`, `WIso`, `SS0`, `ThmD`, `ThmDOne`, `Solv`, `SolvOne`, `Examples` |
 | §5 | `lem:id1`–`lem:id3` (и суперверсии), `lem:centroid`, `lem:supercomm`, `thm:E`, `rem:nov` | `Identities`, `Identities2`, `SIdentities_*`, `SuperComm`, `ThmE0`–`ThmE2`, `ThmEm1a`, `ThmEm1b`, `ThmE`, `RemNov` |
 | §6 | бимодули, `prop:UN` (`U(𝐍(𝓕,d)) ≅ K ⊕ M₂(𝓕)`), `prop:bimodN`, `prop:bimodW`, `prop:sbimod`, `thm:F` | `Bimod`, `BimodN1`–`BimodN4`, `Env`, `EnvN`–`EnvN3`, `OneDim`, `BimodW`–`BimodW4`, `SBimod`, `ThmF`, `ThmFS2` |
-| §7 | `prop:ks` (B), `lem:pigenF`, `prop:piNF` (A)–(C), `cor:pichain`, `cor:pionevar`, `prop:piW`, `cor:pibicom`, `thm:G` | `PI`–`PI4`, `PIW`, `ThmG`, `PIks`, `PIcod`–`PIcod8`, `PIchain`, `PIbicom`, `Tideal`, `Tcons`, `Tthm`, `PnFin`, `PIone`, `Bridge`, `BridgeApps`, `BridgeSuper`, `BridgeOne`, `Dit`, `DitApps` |
+| §7 | `prop:ks` (B), `lem:pigenF`, `prop:piNF` (A)–(C), `cor:pichain`, `cor:pionevar`, `prop:piW`, `cor:pibicom`, `thm:G` | `PI`–`PI4`, `PIW`, `ThmG`, `PIks`, `PIcod`–`PIcod8`, `PIchain`, `PIbicom`, `Tideal`, `Tcons`, `Tthm`, `PnFin`, `PIone`, `Bridge`, `BridgeApps`, `BridgeSuper`, `BridgeOne`, `Dit`, `DitApps`, `BridgeCochar` |
 
 ## Цитируемые результаты (гипотезы, а не аксиомы)
 
 | Гипотеза | Результат | Где используется |
 |---|---|---|
+| правило Юнга `hY` | `χ_{M_k} = ∑_{j ≤ min(k,n−k)} χ_{(n−j,j)}` (классика) | `prop_ks_E_young` |
 | `LPX K` | [lpx19]: у простой конечномерной новиковой супералгебры нечётная часть нулевая | случай `δ = 1` в §3–§4 |
 
 [ks26, Theorem 6] импортирована из соседнего проекта
@@ -89,7 +91,7 @@ grep -rnE "^axiom " DNov DNov.lean                     # пусто
 
 ## Статистика
 
-94 модуля, около 24 000 строк, 366 объявлений в аудите.
+95 модулей, около 24 000 строк, 369 объявлений в аудите.
 
 ## Лицензия
 

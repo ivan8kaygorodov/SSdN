@@ -364,3 +364,6 @@
 'DNov.prop_piW_variety'' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DNov.thm_G_full' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DNov.thm_G_super_B'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DNov.map_cons_eq_TAN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DNov.prop_ks_E_cochar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DNov.prop_ks_E_young' depends on axioms: [propext, Classical.choice, Quot.sound]

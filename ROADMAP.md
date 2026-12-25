@@ -148,3 +148,4 @@ All statements of §1–§4 are formalized (no `sorry`, standard axioms only), e
   `𝐍(ℂ[t]/(t^ν), t) ↪ 𝐍(ℂ[s]/(s^{2ν}), 1)`).
 * [dit11] (form used in `prop:piW`): `dit_proved` — `DNov/Dit.lean`; unconditional
   `prop_piW_variety'`, `thm_G_full`, `thm_G_super_B'` — `DNov/DitApps.lean`.
+* `prop:ks` (E), cocharacter: `map_cons_eq_TAN`, `prop_ks_E_cochar`, `prop_ks_E_young` — `DNov/BridgeCochar.lean`.
