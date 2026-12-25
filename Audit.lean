@@ -385,4 +385,13 @@ open DNov
 #print axioms cor_pionevar_f
 #print axioms cor_pionevar_paper
 
+-- [dit11] proved
+#print axioms comm2
+#print axioms Tc_mul_Tc
+#print axioms eval_canon
+#print axioms dit_proved
+#print axioms prop_piW_variety'
+#print axioms thm_G_full
+#print axioms thm_G_super_B'
+
 -- Status of §1–§4 (2026-12-25)

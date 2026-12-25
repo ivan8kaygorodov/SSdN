@@ -27,7 +27,7 @@ Requirements: [elan](https://github.com/leanprover/elan), git, about 8 GB of dis
 ```bash
 git clone https://github.com/ivan8kaygorodov/DNovLean.git && cd DNovLean
 lake exe cache get      # download prebuilt Mathlib v4.36.0 (a few minutes)
-lake build              # build all 92 modules
+lake build              # build all 94 modules
 ```
 
 Versions: Lean `v4.36.0` (`lean-toolchain`), Mathlib `v4.36.0` (`lakefile.toml`, `lake-manifest.json`).
@@ -37,12 +37,12 @@ memory hiccup, not a code error: run `lake build` again and it continues where i
 ## Check it yourself
 
 ```bash
-lake env lean Audit.lean > axioms_audit.txt          # 359 × #print axioms
+lake env lean Audit.lean > axioms_audit.txt          # 366 × #print axioms
 grep -rnwE "sorry|admit" DNov DNov.lean                # no output
 grep -rnE "^axiom " DNov DNov.lean                     # no output
 ```
 
-Expected result: 318 declarations depend only on `[propext, Classical.choice, Quot.sound]`, 38 on
+Expected result: 324 declarations depend only on `[propext, Classical.choice, Quot.sound]`, 39 on
 `[propext, Quot.sound]`, and 3 on no axioms. No other axioms occur (in particular no `sorryAx` and
 no `Lean.ofReduceBool`). The reference output is `axioms_audit.txt`. The GitHub Actions workflow
 in `.github/workflows/ci.yml` repeats the build and the audit on every push.
@@ -57,10 +57,10 @@ lemma per parity pattern). They are not needed to build the project.
 DNovLean/
 ├── lakefile.toml, lean-toolchain, lake-manifest.json
 ├── DNov.lean             root module, imports every module
-├── Audit.lean            axiom audit (359 × #print axioms), ordered by sections of the paper
+├── Audit.lean            axiom audit (366 × #print axioms), ordered by sections of the paper
 ├── axioms_audit.txt      reference output of the audit
 ├── ROADMAP.md            statement-by-statement correspondence with the paper
-├── DNov/                 92 modules
+├── DNov/                 94 modules
 └── scripts/              certificate-producing computations (optional)
 ```
 
@@ -84,7 +84,7 @@ All declarations live in the namespace `DNov`; `ROADMAP.md` lists every statemen
 | §4 | `lem:psi`, `prop:bicom`, `thm:C`, `lem:ss`, `lem:W`, `prop:ss0`, `thm:D`, `rem:solv`, `rem:left`, `cor:min` | `Bicom`, `MinBicom`, `Semisimple`, `SemisimpleC`, `WAlg`, `WIso`, `SS0`, `ThmD`, `ThmDOne`, `Solv`, `SolvOne`, `Examples` |
 | §5 | `lem:id1`–`lem:id3` (and super versions), `lem:centroid`, `lem:supercomm`, `thm:E`, `rem:nov` | `Identities`, `Identities2`, `SIdentities_*`, `SuperComm`, `ThmE0`, `ThmE1`, `ThmE2`, `ThmEm1a`, `ThmEm1b`, `ThmE`, `RemNov` |
 | §6 | bimodules, `prop:UN` (the envelope `U(𝐍(𝓕,d)) ≅ K ⊕ M₂(𝓕)`), `prop:bimodN`, `prop:bimodW`, `prop:sbimod`, `thm:F` | `Bimod`, `BimodN1`–`BimodN4`, `Env`, `EnvN`–`EnvN3`, `OneDim`, `BimodW`–`BimodW4`, `SBimod`, `ThmF`, `ThmFS2` |
-| §7 | `prop:ks` (B), `lem:pigenF`, `prop:piNF` (A)–(C), `cor:pichain`, `cor:pionevar`, `prop:piW`, `cor:pibicom`, `thm:G` | `PI`–`PI4`, `PIW`, `ThmG`, `PIks`, `PIcod`–`PIcod8`, `PIchain`, `PIbicom`, `Tideal`, `Tcons`, `Tthm`, `PnFin`, `PIone`, `Bridge`, `BridgeApps`, `BridgeSuper`, `BridgeOne` |
+| §7 | `prop:ks` (B), `lem:pigenF`, `prop:piNF` (A)–(C), `cor:pichain`, `cor:pionevar`, `prop:piW`, `cor:pibicom`, `thm:G` | `PI`–`PI4`, `PIW`, `ThmG`, `PIks`, `PIcod`–`PIcod8`, `PIchain`, `PIbicom`, `Tideal`, `Tcons`, `Tthm`, `PnFin`, `PIone`, `Bridge`, `BridgeApps`, `BridgeSuper`, `BridgeOne`, `Dit`, `DitApps` |
 
 Main theorems: `thm_A`, `thm_B_class`, `thm_B_quot`, `thm_C`, `thm_D_A`, `thm_E`, `thm_E_converse`,
 `prop_UN`, `prop_bimodN_sum`, `prop_bimodN_irred`, `prop_bimodW_A`, `prop_bimodW_B`, `thm_F_C`,
@@ -96,9 +96,12 @@ Main theorems: `thm_A`, `thm_B_class`, `thm_B_quot`, `thm_C`, `thm_D_A`, `thm_E`
 | Hypothesis | Cited result | Used in |
 |---|---|---|
 | `LPX K` | [lpx19]: a simple finite-dimensional Novikov superalgebra has zero odd part | the case `δ = 1` of §3–§4 (`lem_snov`, `thm_B_class_one`, `thm_D_A_one`, `cor_min_one`, …) |
-| `DIT K` | [dit11]: the multilinear part of the free bicommutative algebra has dimension `2^n − 2`, used as "monomials with the same `I(w)` coincide" | `prop_piW_variety`, `thm_G` |
 
 Several results that the paper cites are proved in Lean instead:
+* [dit11] in the form used in `prop:piW` (in a bicommutative algebra, multilinear monomials with
+  the same `I(w)` coincide): `dit_proved` in `DNov/Dit.lean`, by a canonical form
+  `a₁(a₂(⋯(a_{p-1}((a_p b₁)⋯b_q))))` and the commutativity of `B²`. Hence `prop_piW_variety'`,
+  `thm_G_full`, `thm_G_super_B'` have no hypotheses;
 * [ks26, Theorem 6] (the identities of `𝐒₂` are the consequences of (eq:anov) and (eq:rc)) is
   imported from the companion project [S2Lean](https://github.com/ivan8kaygorodov/S2Lean)
   (`S2Paper.identB`) through the bridge `DNov/Bridge.lean` (`ksT_proved`, `ks6_proved`). Over `ℂ`
@@ -121,7 +124,7 @@ Several results that the paper cites are proved in Lean instead:
 
 ## Statistics
 
-92 modules, about 24 000 lines, 359 declarations in the audit.
+94 modules, about 24 000 lines, 366 declarations in the audit.
 
 ## License
 

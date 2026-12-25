@@ -24,7 +24,7 @@ English version: [README.md](README.md).
 ```bash
 git clone https://github.com/ivan8kaygorodov/DNovLean.git && cd DNovLean
 lake exe cache get      # скачать готовые .olean Mathlib v4.36.0
-lake build              # собрать все 92 модуля
+lake build              # собрать все 94 модуля
 ```
 
 Версии: Lean `v4.36.0`, Mathlib `v4.36.0`. Если на Windows параллельная сборка падает с
@@ -33,13 +33,13 @@ lake build              # собрать все 92 модуля
 ## Аудит аксиом
 
 ```bash
-lake env lean Audit.lean > axioms_audit.txt          # 359 × #print axioms
+lake env lean Audit.lean > axioms_audit.txt          # 366 × #print axioms
 grep -rnwE "sorry|admit" DNov DNov.lean                # пусто
 grep -rnE "^axiom " DNov DNov.lean                     # пусто
 ```
 
-Ожидаемый результат: 318 объявлений зависят только от `[propext, Classical.choice, Quot.sound]`,
-38 — от `[propext, Quot.sound]`, 3 — ни от каких аксиом. Других аксиом (в частности `sorryAx` и
+Ожидаемый результат: 324 объявлений зависят только от `[propext, Classical.choice, Quot.sound]`,
+39 — от `[propext, Quot.sound]`, 3 — ни от каких аксиом. Других аксиом (в частности `sorryAx` и
 `Lean.ofReduceBool`) нет. Эталонный вывод — `axioms_audit.txt`; GitHub Actions повторяет сборку и
 аудит при каждом push.
 
@@ -59,14 +59,13 @@ grep -rnE "^axiom " DNov DNov.lean                     # пусто
 | §4 | `lem:psi`, `prop:bicom`, `thm:C`, `lem:ss`, `lem:W`, `prop:ss0`, `thm:D`, `rem:solv`, `rem:left`, `cor:min` | `Bicom`, `MinBicom`, `Semisimple`, `SemisimpleC`, `WAlg`, `WIso`, `SS0`, `ThmD`, `ThmDOne`, `Solv`, `SolvOne`, `Examples` |
 | §5 | `lem:id1`–`lem:id3` (и суперверсии), `lem:centroid`, `lem:supercomm`, `thm:E`, `rem:nov` | `Identities`, `Identities2`, `SIdentities_*`, `SuperComm`, `ThmE0`–`ThmE2`, `ThmEm1a`, `ThmEm1b`, `ThmE`, `RemNov` |
 | §6 | бимодули, `prop:UN` (`U(𝐍(𝓕,d)) ≅ K ⊕ M₂(𝓕)`), `prop:bimodN`, `prop:bimodW`, `prop:sbimod`, `thm:F` | `Bimod`, `BimodN1`–`BimodN4`, `Env`, `EnvN`–`EnvN3`, `OneDim`, `BimodW`–`BimodW4`, `SBimod`, `ThmF`, `ThmFS2` |
-| §7 | `prop:ks` (B), `lem:pigenF`, `prop:piNF` (A)–(C), `cor:pichain`, `cor:pionevar`, `prop:piW`, `cor:pibicom`, `thm:G` | `PI`–`PI4`, `PIW`, `ThmG`, `PIks`, `PIcod`–`PIcod8`, `PIchain`, `PIbicom`, `Tideal`, `Tcons`, `Tthm`, `PnFin`, `PIone`, `Bridge`, `BridgeApps`, `BridgeSuper`, `BridgeOne` |
+| §7 | `prop:ks` (B), `lem:pigenF`, `prop:piNF` (A)–(C), `cor:pichain`, `cor:pionevar`, `prop:piW`, `cor:pibicom`, `thm:G` | `PI`–`PI4`, `PIW`, `ThmG`, `PIks`, `PIcod`–`PIcod8`, `PIchain`, `PIbicom`, `Tideal`, `Tcons`, `Tthm`, `PnFin`, `PIone`, `Bridge`, `BridgeApps`, `BridgeSuper`, `BridgeOne`, `Dit`, `DitApps` |
 
 ## Цитируемые результаты (гипотезы, а не аксиомы)
 
 | Гипотеза | Результат | Где используется |
 |---|---|---|
 | `LPX K` | [lpx19]: у простой конечномерной новиковой супералгебры нечётная часть нулевая | случай `δ = 1` в §3–§4 |
-| `DIT K` | [dit11]: размерность мультилинейной части свободной бикоммутативной алгебры `2^n − 2` (в форме «мономы с одинаковым `I(w)` совпадают») | `prop_piW_variety`, `thm_G` |
 
 [ks26, Theorem 6] импортирована из соседнего проекта
 [S2Lean](https://github.com/ivan8kaygorodov/S2Lean) (`S2Paper.identB`) через мост
@@ -78,6 +77,11 @@ grep -rnE "^axiom " DNov DNov.lean                     # пусто
 `DNov/BridgeOne.lean`) с многочленом `ιE(f)` из S2Lean; вместо полной линеаризации используется
 вложение `𝐍(ℂ[t]/(t^ν), t) → 𝐍(ℂ[s]/(s^{2ν}), 1)`, `t ↦ s²`.
 
+[dit11] в форме, используемой в `prop:piW` (в бикоммутативной алгебре мультилинейные мономы с
+одинаковым `I(w)` совпадают), доказана: `dit_proved` в `DNov/Dit.lean` (каноническая форма
+`a₁(a₂(⋯(a_{p-1}((a_p b₁)⋯b_q))))` и коммутативность `B²`). Поэтому `prop_piW_variety'`,
+`thm_G_full`, `thm_G_super_B'` безусловны.
+
 Вместо ссылок в Lean доказаны: `prop:ks` (B) и комбинаторное ядро [ks26, Theorem 9]; критерий
 `[x,y]^s = 0` в `𝔑_ν` (вместо [ks26, Corollary 20]); шаг с теоремой Гильберта о нулях в
 `prop:bimodW` (через лемму Зарисского из Mathlib); часть `prop:piNF` (C) о следствиях — без
@@ -85,7 +89,7 @@ grep -rnE "^axiom " DNov DNov.lean                     # пусто
 
 ## Статистика
 
-92 модуля, около 24 000 строк, 359 объявлений в аудите.
+94 модуля, около 24 000 строк, 366 объявлений в аудите.
 
 ## Лицензия
 
