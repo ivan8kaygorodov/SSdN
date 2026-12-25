@@ -1,0 +1,18 @@
+name = "DNovLean"
+version = "1.0.0"
+license = "Apache-2.0"
+keywords = ["math", "nonassociative algebras", "delta-Novikov algebras"]
+defaultTargets = ["DNov"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "DNov"

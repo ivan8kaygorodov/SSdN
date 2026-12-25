@@ -1,0 +1,27 @@
+name: Build and audit
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      # installs elan, fetches the Mathlib cache and runs `lake build`
+      - uses: leanprover/lean-action@v1
+
+      - name: No sorry / admit / axiom
+        run: |
+          if grep -rnwE "sorry|admit" DNov DNov.lean; then exit 1; fi
+          if grep -rnE "^axiom " DNov DNov.lean; then exit 1; fi
+
+      - name: Axiom audit
+        run: |
+          lake env lean Audit.lean | tee audit.txt
+          if grep -nE "sorryAx|ofReduceBool|error" audit.txt; then exit 1; fi
+          test "$(grep -c '^#print axioms' Audit.lean)" -eq 348
+          test "$(grep -cE 'depends on axioms|does not depend on any axioms' audit.txt)" -eq 348
