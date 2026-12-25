@@ -381,5 +381,8 @@ open DNov
 #print axioms thm_G_C
 #print axioms thm_G_super_A
 #print axioms thm_G_super_B
+#print axioms ident_Nnu_of_dvd
+#print axioms cor_pionevar_f
+#print axioms cor_pionevar_paper
 
 -- Status of §1–§4 (2026-12-25)

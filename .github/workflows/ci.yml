@@ -23,5 +23,5 @@ jobs:
         run: |
           lake env lean Audit.lean | tee audit.txt
           if grep -nE "sorryAx|ofReduceBool|error" audit.txt; then exit 1; fi
-          test "$(grep -c '^#print axioms' Audit.lean)" -eq 356
-          test "$(grep -cE 'depends on axioms|does not depend on any axioms' audit.txt)" -eq 356
+          test "$(grep -c '^#print axioms' Audit.lean)" -eq 359
+          test "$(grep -cE 'depends on axioms|does not depend on any axioms' audit.txt)" -eq 359

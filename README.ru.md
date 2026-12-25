@@ -5,7 +5,7 @@
 Формализация статьи «Simple and semisimple δ-Novikov algebras and superalgebras» (I. Kaygorodov)
 в Lean 4 + Mathlib.
 
-В статье 54 помеченных утверждения (§1–§7), все они есть в Lean. Три утверждения формализованы
+В статье 54 помеченных утверждения (§1–§7), все они есть в Lean. Два утверждения формализованы
 не полностью (причины ниже). Цитируемые результаты входят в теоремы явными гипотезами, а не
 аксиомами. В проекте нет `sorry`, `admit` и `axiom`.
 
@@ -14,8 +14,6 @@
   Шпехта и правила Юнга (коразмерности в этих утверждениях формализованы);
 * **единственность в `rem:lb`**: она опирается на классификацию [lb22], алгебры которой в статье не
   выписаны (существование формализовано);
-* переход от многочлена от одной переменной к его полной линеаризации в **`cor:pionevar`**
-  ([ks26, Proposition 21]); само следствие формализовано для линеаризации.
 
 English version: [README.md](README.md).
 
@@ -26,7 +24,7 @@ English version: [README.md](README.md).
 ```bash
 git clone https://github.com/ivan8kaygorodov/DNovLean.git && cd DNovLean
 lake exe cache get      # скачать готовые .olean Mathlib v4.36.0
-lake build              # собрать все 91 модуль
+lake build              # собрать все 92 модуля
 ```
 
 Версии: Lean `v4.36.0`, Mathlib `v4.36.0`. Если на Windows параллельная сборка падает с
@@ -35,12 +33,12 @@ lake build              # собрать все 91 модуль
 ## Аудит аксиом
 
 ```bash
-lake env lean Audit.lean > axioms_audit.txt          # 356 × #print axioms
+lake env lean Audit.lean > axioms_audit.txt          # 359 × #print axioms
 grep -rnwE "sorry|admit" DNov DNov.lean                # пусто
 grep -rnE "^axiom " DNov DNov.lean                     # пусто
 ```
 
-Ожидаемый результат: 315 объявлений зависят только от `[propext, Classical.choice, Quot.sound]`,
+Ожидаемый результат: 318 объявлений зависят только от `[propext, Classical.choice, Quot.sound]`,
 38 — от `[propext, Quot.sound]`, 3 — ни от каких аксиом. Других аксиом (в частности `sorryAx` и
 `Lean.ofReduceBool`) нет. Эталонный вывод — `axioms_audit.txt`; GitHub Actions повторяет сборку и
 аудит при каждом push.
@@ -61,7 +59,7 @@ grep -rnE "^axiom " DNov DNov.lean                     # пусто
 | §4 | `lem:psi`, `prop:bicom`, `thm:C`, `lem:ss`, `lem:W`, `prop:ss0`, `thm:D`, `rem:solv`, `rem:left`, `cor:min` | `Bicom`, `MinBicom`, `Semisimple`, `SemisimpleC`, `WAlg`, `WIso`, `SS0`, `ThmD`, `ThmDOne`, `Solv`, `SolvOne`, `Examples` |
 | §5 | `lem:id1`–`lem:id3` (и суперверсии), `lem:centroid`, `lem:supercomm`, `thm:E`, `rem:nov` | `Identities`, `Identities2`, `SIdentities_*`, `SuperComm`, `ThmE0`–`ThmE2`, `ThmEm1a`, `ThmEm1b`, `ThmE`, `RemNov` |
 | §6 | бимодули, `prop:UN` (`U(𝐍(𝓕,d)) ≅ K ⊕ M₂(𝓕)`), `prop:bimodN`, `prop:bimodW`, `prop:sbimod`, `thm:F` | `Bimod`, `BimodN1`–`BimodN4`, `Env`, `EnvN`–`EnvN3`, `OneDim`, `BimodW`–`BimodW4`, `SBimod`, `ThmF`, `ThmFS2` |
-| §7 | `prop:ks` (B), `lem:pigenF`, `prop:piNF` (A)–(C), `cor:pichain`, `cor:pionevar`, `prop:piW`, `cor:pibicom`, `thm:G` | `PI`–`PI4`, `PIW`, `ThmG`, `PIks`, `PIcod`–`PIcod8`, `PIchain`, `PIbicom`, `Tideal`, `Tcons`, `Tthm`, `PnFin`, `PIone`, `Bridge`, `BridgeApps`, `BridgeSuper` |
+| §7 | `prop:ks` (B), `lem:pigenF`, `prop:piNF` (A)–(C), `cor:pichain`, `cor:pionevar`, `prop:piW`, `cor:pibicom`, `thm:G` | `PI`–`PI4`, `PIW`, `ThmG`, `PIks`, `PIcod`–`PIcod8`, `PIchain`, `PIbicom`, `Tideal`, `Tcons`, `Tthm`, `PnFin`, `PIone`, `Bridge`, `BridgeApps`, `BridgeSuper`, `BridgeOne` |
 
 ## Цитируемые результаты (гипотезы, а не аксиомы)
 
@@ -75,7 +73,10 @@ grep -rnE "^axiom " DNov DNov.lean                     # пусто
 `DNov/Bridge.lean` (`ksT_proved`, `ks6_proved`); над `ℂ` следствия безусловны
 (`prop_piNF_B_variety_C`, `prop_piNF_C_cons_C`, `ks_C_cons_C`, `thm_G_C`), над произвольным полем
 гипотезы `ks6`/`ksT` остаются. Суперчасть `thm:G` (`thm_G_super_A`, `thm_G_super_B`,
-`DNov/BridgeSuper.lean`) использует оболочки Грассмана и `lem:twist` из S2Lean.
+`DNov/BridgeSuper.lean`) использует оболочки Грассмана и `lem:twist` из S2Lean. `cor:pionevar`
+доказано для самого `f` от одной переменной (`cor_pionevar_f`, `cor_pionevar_paper`,
+`DNov/BridgeOne.lean`) с многочленом `ιE(f)` из S2Lean; вместо полной линеаризации используется
+вложение `𝐍(ℂ[t]/(t^ν), t) → 𝐍(ℂ[s]/(s^{2ν}), 1)`, `t ↦ s²`.
 
 Вместо ссылок в Lean доказаны: `prop:ks` (B) и комбинаторное ядро [ks26, Theorem 9]; критерий
 `[x,y]^s = 0` в `𝔑_ν` (вместо [ks26, Corollary 20]); шаг с теоремой Гильберта о нулях в
@@ -84,7 +85,7 @@ grep -rnE "^axiom " DNov DNov.lean                     # пусто
 
 ## Статистика
 
-91 модуль, около 24 000 строк, 356 объявлений в аудите.
+92 модуля, около 24 000 строк, 359 объявлений в аудите.
 
 ## Лицензия
 

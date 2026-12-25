@@ -143,3 +143,6 @@ All statements of §1–§4 are formalized (no `sorry`, standard axioms only), e
 * `thm:G`, superalgebra part: `thm_G_super_A` (`𝐍(𝓕,d) ⊗ G` generates the anti-Novikov
   superalgebras), `thm_G_super_B` (`𝐖_r(𝐕) ⊗ G` generates the bicommutative superalgebras, with
   `DIT`) — `DNov/BridgeSuper.lean`.
+* `cor:pionevar` for the one-variable `f` itself: `ident_Nnu_of_dvd`, `cor_pionevar_f`,
+  `cor_pionevar_paper` — `DNov/BridgeOne.lean` (no linearization: embedding
+  `𝐍(ℂ[t]/(t^ν), t) ↪ 𝐍(ℂ[s]/(s^{2ν}), 1)`).

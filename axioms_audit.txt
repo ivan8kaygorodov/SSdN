@@ -354,3 +354,6 @@
 'DNov.thm_G_C' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DNov.thm_G_super_A' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DNov.thm_G_super_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DNov.ident_Nnu_of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DNov.cor_pionevar_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DNov.cor_pionevar_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
