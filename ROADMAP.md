@@ -1,4 +1,4 @@
-# DNovLean — roadmap of the formalization of `02.S&SS_δ-Novikov.tex`
+# SSdN — roadmap of the formalization of `02.S&SS_δ-Novikov.tex`
 
 Toolchain: Lean/Mathlib `v4.36.0`. Rules: no `sorry`/`admit`/`axiom`; cited results = explicit
 hypotheses. Status: ✅ done · 🟡 partial · ⬜ planned.

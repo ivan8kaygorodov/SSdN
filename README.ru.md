@@ -1,6 +1,6 @@
-# DNovLean — формализация статьи о простых и полупростых δ-новиковых алгебрах и супералгебрах в Lean 4
+# SSdN — формализация статьи о простых и полупростых δ-новиковых алгебрах и супералгебрах в Lean 4
 
-[![Build and audit](https://github.com/ivan8kaygorodov/DNovLean/actions/workflows/ci.yml/badge.svg)](https://github.com/ivan8kaygorodov/DNovLean/actions/workflows/ci.yml)
+[![Build and audit](https://github.com/ivan8kaygorodov/SSdN/actions/workflows/ci.yml/badge.svg)](https://github.com/ivan8kaygorodov/SSdN/actions/workflows/ci.yml)
 
 Формализация статьи «Simple and semisimple δ-Novikov algebras and superalgebras» (I. Kaygorodov)
 в Lean 4 + Mathlib.
@@ -15,7 +15,7 @@ English version: [README.md](README.md).
 Требования: [elan](https://github.com/leanprover/elan), git, около 8 ГБ на диске под кэш Mathlib.
 
 ```bash
-git clone https://github.com/ivan8kaygorodov/DNovLean.git && cd DNovLean
+git clone https://github.com/ivan8kaygorodov/SSdN.git && cd SSdN
 lake exe cache get      # скачать готовые .olean Mathlib v4.36.0
 lake build              # собрать все 99 модулей
 ```

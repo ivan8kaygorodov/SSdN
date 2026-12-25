@@ -1,6 +1,6 @@
-# DNovLean — a Lean 4 formalization of *Simple and semisimple δ-Novikov algebras and superalgebras*
+# SSdN — a Lean 4 formalization of *Simple and semisimple δ-Novikov algebras and superalgebras*
 
-[![Build and audit](https://github.com/ivan8kaygorodov/DNovLean/actions/workflows/ci.yml/badge.svg)](https://github.com/ivan8kaygorodov/DNovLean/actions/workflows/ci.yml)
+[![Build and audit](https://github.com/ivan8kaygorodov/SSdN/actions/workflows/ci.yml/badge.svg)](https://github.com/ivan8kaygorodov/SSdN/actions/workflows/ci.yml)
 
 This repository is a Lean 4 + Mathlib formalization of the paper
 
@@ -18,7 +18,7 @@ hypotheses of the Lean theorems, never `axiom`s. The project contains no `sorry`
 Requirements: [elan](https://github.com/leanprover/elan), git, about 8 GB of disk space for the Mathlib cache.
 
 ```bash
-git clone https://github.com/ivan8kaygorodov/DNovLean.git && cd DNovLean
+git clone https://github.com/ivan8kaygorodov/SSdN.git && cd SSdN
 lake exe cache get      # download prebuilt Mathlib v4.36.0 (a few minutes)
 lake build              # build all 99 modules
 ```
@@ -50,7 +50,7 @@ lemma per parity pattern). They are not needed to build the project.
 ## Layout
 
 ```
-DNovLean/
+SSdN/
 ├── lakefile.toml, lean-toolchain, lake-manifest.json
 ├── DNov.lean             root module, imports every module
 ├── Audit.lean            axiom audit (379 × #print axioms), ordered by sections of the paper
