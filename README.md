@@ -7,15 +7,12 @@ This repository is a Lean 4 + Mathlib formalization of the paper
 > I. Kaygorodov,
 > *Simple and semisimple δ-Novikov algebras and superalgebras*.
 
-The paper has 54 labelled statements (§1–§7). All of them are in Lean. Two statements are not
+The paper has 54 labelled statements (§1–§7). All of them are in Lean. One statement is not
 formalized completely, for the reasons listed below. Results that the paper cites are explicit
 hypotheses of the Lean theorems, never `axiom`s. The project contains no `sorry`, `admit` or
 `axiom`.
 
 Not formalized:
-* the **cocharacters** `χ_n` in `cor:pichain` and `cor:pibicom`, because Mathlib has no Specht
-  modules or Young's rule (the codimensions are formalized; the cocharacter of `prop:ks` (E) is
-  imported from S2Lean, `prop_ks_E_cochar`, `prop_ks_E_young`);
 * the **uniqueness in `rem:lb`**, which rests on the cited classification [lb22] whose algebras are
   not given in the paper (the existence part is formalized);
 
@@ -28,7 +25,7 @@ Requirements: [elan](https://github.com/leanprover/elan), git, about 8 GB of dis
 ```bash
 git clone https://github.com/ivan8kaygorodov/DNovLean.git && cd DNovLean
 lake exe cache get      # download prebuilt Mathlib v4.36.0 (a few minutes)
-lake build              # build all 95 modules
+lake build              # build all 98 modules
 ```
 
 Versions: Lean `v4.36.0` (`lean-toolchain`), Mathlib `v4.36.0` (`lakefile.toml`, `lake-manifest.json`).
@@ -38,12 +35,12 @@ memory hiccup, not a code error: run `lake build` again and it continues where i
 ## Check it yourself
 
 ```bash
-lake env lean Audit.lean > axioms_audit.txt          # 369 × #print axioms
+lake env lean Audit.lean > axioms_audit.txt          # 376 × #print axioms
 grep -rnwE "sorry|admit" DNov DNov.lean                # no output
 grep -rnE "^axiom " DNov DNov.lean                     # no output
 ```
 
-Expected result: 327 declarations depend only on `[propext, Classical.choice, Quot.sound]`, 39 on
+Expected result: 334 declarations depend only on `[propext, Classical.choice, Quot.sound]`, 39 on
 `[propext, Quot.sound]`, and 3 on no axioms. No other axioms occur (in particular no `sorryAx` and
 no `Lean.ofReduceBool`). The reference output is `axioms_audit.txt`. The GitHub Actions workflow
 in `.github/workflows/ci.yml` repeats the build and the audit on every push.
@@ -58,10 +55,10 @@ lemma per parity pattern). They are not needed to build the project.
 DNovLean/
 ├── lakefile.toml, lean-toolchain, lake-manifest.json
 ├── DNov.lean             root module, imports every module
-├── Audit.lean            axiom audit (369 × #print axioms), ordered by sections of the paper
+├── Audit.lean            axiom audit (376 × #print axioms), ordered by sections of the paper
 ├── axioms_audit.txt      reference output of the audit
 ├── ROADMAP.md            statement-by-statement correspondence with the paper
-├── DNov/                 95 modules
+├── DNov/                 98 modules
 └── scripts/              certificate-producing computations (optional)
 ```
 
@@ -85,7 +82,7 @@ All declarations live in the namespace `DNov`; `ROADMAP.md` lists every statemen
 | §4 | `lem:psi`, `prop:bicom`, `thm:C`, `lem:ss`, `lem:W`, `prop:ss0`, `thm:D`, `rem:solv`, `rem:left`, `cor:min` | `Bicom`, `MinBicom`, `Semisimple`, `SemisimpleC`, `WAlg`, `WIso`, `SS0`, `ThmD`, `ThmDOne`, `Solv`, `SolvOne`, `Examples` |
 | §5 | `lem:id1`–`lem:id3` (and super versions), `lem:centroid`, `lem:supercomm`, `thm:E`, `rem:nov` | `Identities`, `Identities2`, `SIdentities_*`, `SuperComm`, `ThmE0`, `ThmE1`, `ThmE2`, `ThmEm1a`, `ThmEm1b`, `ThmE`, `RemNov` |
 | §6 | bimodules, `prop:UN` (the envelope `U(𝐍(𝓕,d)) ≅ K ⊕ M₂(𝓕)`), `prop:bimodN`, `prop:bimodW`, `prop:sbimod`, `thm:F` | `Bimod`, `BimodN1`–`BimodN4`, `Env`, `EnvN`–`EnvN3`, `OneDim`, `BimodW`–`BimodW4`, `SBimod`, `ThmF`, `ThmFS2` |
-| §7 | `prop:ks` (B), `lem:pigenF`, `prop:piNF` (A)–(C), `cor:pichain`, `cor:pionevar`, `prop:piW`, `cor:pibicom`, `thm:G` | `PI`–`PI4`, `PIW`, `ThmG`, `PIks`, `PIcod`–`PIcod8`, `PIchain`, `PIbicom`, `Tideal`, `Tcons`, `Tthm`, `PnFin`, `PIone`, `Bridge`, `BridgeApps`, `BridgeSuper`, `BridgeOne`, `Dit`, `DitApps`, `BridgeCochar` |
+| §7 | `prop:ks` (B), `lem:pigenF`, `prop:piNF` (A)–(C), `cor:pichain`, `cor:pionevar`, `prop:piW`, `cor:pibicom`, `thm:G` | `PI`–`PI4`, `PIW`, `ThmG`, `PIks`, `PIcod`–`PIcod8`, `PIchain`, `PIbicom`, `Tideal`, `Tcons`, `Tthm`, `PnFin`, `PIone`, `Bridge`, `BridgeApps`, `BridgeSuper`, `BridgeOne`, `Dit`, `DitApps`, `BridgeCochar`, `CocharGen`, `CocharChain`, `CocharBicom` |
 
 Main theorems: `thm_A`, `thm_B_class`, `thm_B_quot`, `thm_C`, `thm_D_A`, `thm_E`, `thm_E_converse`,
 `prop_UN`, `prop_bimodN_sum`, `prop_bimodN_irred`, `prop_bimodW_A`, `prop_bimodW_B`, `thm_F_C`,
@@ -96,10 +93,14 @@ Main theorems: `thm_A`, `thm_B_class`, `thm_B_quot`, `thm_C`, `thm_D_A`, `thm_E`
 
 | Hypothesis | Cited result | Used in |
 |---|---|---|
-| Young's rule `hY` | `χ_{M_k} = ∑_{j ≤ min(k,n−k)} χ_{(n−j,j)}` (classical) | `prop_ks_E_young` |
+| Young's rule `hY` | `χ_{M_k} = ∑_{j ≤ min(k,n−k)} χ_{(n−j,j)}` (classical; Mathlib has no Specht modules) | `prop_ks_E_young`, `cor_pichain_young`, `cor_pibicom_young` |
 | `LPX K` | [lpx19]: a simple finite-dimensional Novikov superalgebra has zero odd part | the case `δ = 1` of §3–§4 (`lem_snov`, `thm_B_class_one`, `thm_D_A_one`, `cor_min_one`, …) |
 
 Several results that the paper cites are proved in Lean instead:
+* the cocharacters: `prop_ks_E_cochar` (from S2Lean), `cor_pichain_cochar`
+  (`χ_N(𝔑_ν) = ∑_{i=1}^{2ν−1} χ_{M_{N−i}}`), `cochar_bicom`, `cor_pibicom_cochar` (equal cocharacters),
+  computed as traces of the `S_n`-action through the coordinates `C_T` and `C_I` (`cochar_eq_card`);
+  the decompositions into `χ_{(n−j,j)}` use Young's rule as a hypothesis;
 * [dit11] in the form used in `prop:piW` (in a bicommutative algebra, multilinear monomials with
   the same `I(w)` coincide): `dit_proved` in `DNov/Dit.lean`, by a canonical form
   `a₁(a₂(⋯(a_{p-1}((a_p b₁)⋯b_q))))` and the commutativity of `B²`. Hence `prop_piW_variety'`,
@@ -126,7 +127,7 @@ Several results that the paper cites are proved in Lean instead:
 
 ## Statistics
 
-95 modules, about 24 000 lines, 369 declarations in the audit.
+98 modules, about 24 000 lines, 376 declarations in the audit.
 
 ## License
 

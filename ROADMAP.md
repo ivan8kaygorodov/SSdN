@@ -149,3 +149,4 @@ All statements of §1–§4 are formalized (no `sorry`, standard axioms only), e
 * [dit11] (form used in `prop:piW`): `dit_proved` — `DNov/Dit.lean`; unconditional
   `prop_piW_variety'`, `thm_G_full`, `thm_G_super_B'` — `DNov/DitApps.lean`.
 * `prop:ks` (E), cocharacter: `map_cons_eq_TAN`, `prop_ks_E_cochar`, `prop_ks_E_young` — `DNov/BridgeCochar.lean`.
+* Cocharacters: `cochar_eq_card` (`CocharGen`), `cor_pichain_cochar`, `cor_pichain_young` (`CocharChain`), `cochar_bicom`, `cor_pibicom_cochar`, `cor_pibicom_young` (`CocharBicom`).

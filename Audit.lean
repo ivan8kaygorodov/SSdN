@@ -399,4 +399,13 @@ open DNov
 #print axioms prop_ks_E_cochar
 #print axioms prop_ks_E_young
 
+-- cocharacters of cor:pichain, cor:pibicom
+#print axioms cochar_eq_card
+#print axioms CT_psiB
+#print axioms cor_pichain_cochar
+#print axioms cor_pichain_young
+#print axioms cochar_bicom
+#print axioms cor_pibicom_cochar
+#print axioms cor_pibicom_young
+
 -- Status of §1–§4 (2026-12-25)
